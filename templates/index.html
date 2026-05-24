@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Web Scraper</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <!-- Dark mode toggle button -->
+    <button id="dark-mode-toggle" class="theme-toggle" title="Toggle Dark Mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <div class="container">
+        <header class="glass-panel">
+            <div class="logo">
+                <i class="fas fa-spider"></i>
+                <h1>Smart Web Scraper</h1>
+            </div>
+            <p class="subtitle">A smart engine to extract and classify product data from any website</p>
+        </header>
+
+        <section class="scraper-section glass-panel">
+            <div class="input-group">
+                <input type="url" id="target-url" placeholder="Enter website URL here... (e.g., https://example.com/products)" required>
+                <button id="start-browser-btn" class="primary-btn">
+                    <i class="fas fa-external-link-alt"></i> Open Browser
+                </button>
+            </div>
+            
+            <div id="interactive-controls" class="hidden" style="margin-top: 15px; text-align: center; background: rgba(0,210,255,0.1); padding: 20px; border-radius: 12px; border: 1px solid var(--accent-color);">
+                <p style="margin-bottom: 15px;"><strong>Browser is open!</strong> Bypass any protection and ensure you are on the products page.</p>
+                <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                    <button id="extract-page-btn" class="primary-btn">
+                        <i class="fas fa-download"></i> Extract Current Page
+                    </button>
+                    <button id="auto-scroll-btn" class="primary-btn" style="background: linear-gradient(to right, #ff9800, #ff5722);">
+                        <i class="fas fa-arrows-alt-v"></i> Auto Scroll Extract
+                    </button>
+                    <button id="stop-scroll-btn" class="primary-btn hidden" style="background: linear-gradient(to right, #f44336, #d32f2f);">
+                        <i class="fas fa-stop-circle"></i> Stop Extraction & Save
+                    </button>
+                    <button id="auto-extract-btn" class="primary-btn" style="background: linear-gradient(to right, #00e676, #00b0ff);">
+                        <i class="fas fa-robot"></i> Auto Next-Page Extract
+                    </button>
+                </div>
+            </div>
+
+            <div id="loading-indicator" class="hidden">
+                <div class="spinner"></div>
+                <p id="loading-text">Extracting data... This may take a few seconds.</p>
+                <!-- Progress bar added here -->
+                <div class="progress-container" style="width:100%; background:rgba(255,255,255,0.2); border-radius:4px; margin-top:8px;">
+                    <div id="progress-bar" style="width:0%; height:6px; background:var(--accent-color); border-radius:4px; transition: width 0.3s;"></div>
+                </div>
+            </div>
+            <div id="status-message" class="hidden"></div>
+        </section>
+
+        <section class="dashboard-stats">
+            <div class="stat-card glass-panel">
+                <div class="stat-icon"><i class="fas fa-box-open"></i></div>
+                <div class="stat-info">
+                    <h3 id="total-products">0</h3>
+                    <p>Total Products</p>
+                </div>
+            </div>
+            <div class="stat-card glass-panel">
+                <div class="stat-icon"><i class="fas fa-globe"></i></div>
+                <div class="stat-info">
+                    <h3 id="total-sources">0</h3>
+                    <p>Source Domains</p>
+                </div>
+            </div>
+            <div class="stat-card glass-panel">
+                <div class="stat-icon"><i class="fas fa-history"></i></div>
+                <div class="stat-info">
+                    <h3 id="total-sessions">0</h3>
+                    <p>Scraping Sessions</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="filters-section glass-panel">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Search products...">
+            </div>
+            <div class="filter-controls">
+                <select id="sort-select" class="custom-select">
+                    <option value="date_desc">Newest First</option>
+                    <option value="date_asc">Oldest First</option>
+                    <option value="price_desc">Price: High to Low</option>
+                    <option value="price_asc">Price: Low to High</option>
+                </select>
+                <button id="delete-all-btn" class="secondary-btn" style="background: rgba(255,0,0,0.1); border-color: red; color: red;">
+                    <i class="fas fa-trash-alt"></i> Delete All Data
+                </button>
+                <button id="bulk-delete-btn" class="secondary-btn hidden" style="background: rgba(255,75,75,0.2); border-color: var(--danger); color: var(--danger);">
+                    <i class="fas fa-trash-alt"></i> Delete Selected (<span id="selected-count">0</span>)
+                </button>
+                <button id="export-btn" class="secondary-btn">
+                    <i class="fas fa-file-excel"></i> Export to Excel
+                </button>
+            </div>
+        </section>
+
+        <section class="products-grid" id="products-grid">
+            <!-- Product cards will be injected here via JS -->
+        </section>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container"></div>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+    setInterval(() => {
+        fetch('/api/ping', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        }).catch(err => console.log("Server off"));
+    }, 2000);
+</script>
+</body>
+</html>
